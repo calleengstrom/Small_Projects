@@ -47,7 +47,7 @@ uint8_t dht11_read(uint8_t *temp, uint8_t *hum)
     start = millis_get();
 
     DHT11_PORT |= (1 << DHT11_PIN); // high
-    _delay_us(30);
+    _delay_us(40);
 
     DHT11_DDR &= ~(1 << DHT11_PIN); // input
 
