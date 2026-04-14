@@ -11,7 +11,7 @@ LDFLAGS=-mmcu=$(MCU)
 PORT=\\\\.\\COM3
 BIN=avrdemo
 OUT=${BIN}.hex
-SOURCES = main.cpp src/lcd.cpp src/millis.cpp
+SOURCES = $(wildcard src/*.cpp)
 
 DEBUG?=1
 
@@ -21,13 +21,13 @@ else
 	OUTPUTDIR=bin/release
 endif
 
-OBJS =  $(addprefix $(OUTPUTDIR)/,$(SOURCES:.cpp=.o))
+OBJS = $(addprefix $(OUTPUTDIR)/,$(notdir $(SOURCES:.cpp=.o)))
 
 all: $(OUTPUTDIR)  $(OUT) 
 
 $(OBJS): Makefile
 
-$(OUTPUTDIR)/%.o:%.cpp
+$(OUTPUTDIR)/%.o: src/%.cpp
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -MD -o $@ -c $<
 
@@ -49,7 +49,8 @@ isp: ${BIN}.hex
 flash: isp
 
 clean:
-	del "$(OUT)"  *.map *.P *.d
+	rm -f *.elf *.hex *.map *.d *.P
+	rm -rf bin/debug
 
 $(OUTPUTDIR): 
 	@mkdir "$(OUTPUTDIR)"

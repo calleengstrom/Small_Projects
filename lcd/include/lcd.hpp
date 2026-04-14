@@ -61,11 +61,11 @@ public:
   void Home(void);
   void Initialize(void);
   void CreateChar(uint8_t location, uint8_t charArray[]);
-  void PulseEnable();
-
-private:
+  
+  private:
   int position_x;
   int position_y;
+  void PulseEnable();
   void OutNibble(unsigned char nibble);
   void Write(unsigned char byte);
 };
