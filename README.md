@@ -20,7 +20,7 @@ https://github.com/aspcodenet/cplusplusblink
 
 Adapted to run on a physical LCD 1602A display module.
 Main focus was understanding how the hardware and firmware actually work, instead of just copying code.
-Also reworked timing/delay handling.
+Also reworked timing/delay handling to run on the physical LCD.
 
 🌡️📟 Temp + LCD
 
