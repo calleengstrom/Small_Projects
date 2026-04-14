@@ -1,4 +1,5 @@
-![284d9b0b-3516-41b8-89e6-44b1ce8b03ac](https://github.com/user-attachments/assets/5ee71eba-a51e-40f7-934d-6a32ead0fc91)
+![284d9b0b-3516-41b8-89e6-44b1ce8b03ac](https://github.com/user-attachments/assets/83adf146-7ef2-42e1-a757-c4598a80e905)
+
 # AVR LCD Temperature Display
 
 Small AVR project for an `ATmega328P` that reads temperature and humidity from a `DHT11` sensor and shows the values on a `16x2 HD44780` LCD. 
