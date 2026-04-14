@@ -1,111 +1,76 @@
 ![284d9b0b-3516-41b8-89e6-44b1ce8b03ac](https://github.com/user-attachments/assets/83adf146-7ef2-42e1-a757-c4598a80e905)
+🌡️📟 AVR LCD Temperature Display
+Small AVR project for an ATmega328P that reads temperature and humidity from a DHT11 sensor and displays the values on a 16x2 HD44780 LCD.
 
-# AVR LCD Temperature Display
+⚙️ What It Does
 
-Small AVR project for an `ATmega328P` that reads temperature and humidity from a `DHT11` sensor and shows the values on a `16x2 HD44780` LCD. 
+Initializes millisecond timer, UART, and LCD<br>
+Displays "Starting..." on boot<br>
+Reads DHT11 approximately every 2.5 seconds<br>
+Shows temperature on LCD row 1<br>
+Shows humidity on LCD row 2<br>
+Reports sensor read errors over UART
 
-## What It Does
+🔧 Hardware
 
-- Initializes a millisecond timer, UART, and the LCD
-- Shows `Starting ...` on boot
-- Reads the DHT11 roughly every `2.5` seconds
-- Displays temperature on LCD row 1
-- Displays humidity on LCD row 2
-- Reports sensor read failures over serial
+ATmega328P @ 16 MHz<br>
+HD44780 compatible 16x2 LCD (4-bit mode)<br>
+DHT11 temperature & humidity sensor<br>
+Potentiometer for LCD contrast<br>
+USB-to-serial / Arduino-style programmer
 
-## Hardware
+🔌 Pin Mapping
 
-- `ATmega328P` running at `16 MHz`
-- `HD44780` compatible `16x2` LCD in 4-bit mode
-- `DHT11` temperature/humidity sensor
-- USB-to-serial / Arduino-style programmer for flashing
+LCD (PORTD)<br>
+RS -> PD2<br>
+E -> PD3<br>
+D4 -> PD4<br>
+D5 -> PD5<br>
+D6 -> PD6<br>
+D7 -> PD7
 
-## Pin Mapping
+DHT11<br>
+DATA -> PB0
 
-### LCD
+UART (9600 8N1)<br>
+TX -> PD1<br>
+RX -> PD0
 
-The LCD is connected to `PORTD`.
+🛠️ Build Requirements
 
-- `RS` -> `PD2`
-- `E` -> `PD3`
-- `D4` -> `PD4`
-- `D5` -> `PD5`
-- `D6` -> `PD6`
-- `D7` -> `PD7`
+AVR toolchain (avr-g++, avrdude, etc.)<br>
+Arduino / ATmega328P<br>
+LCD 1602 module<br>
+DHT11 sensor
 
-### DHT11
-
-- `DATA` -> `PB0`
-
-### UART
-
-The code enables the AVR hardware UART at `9600 8N1`.
-
-- `TX` -> `PD1`
-- `RX` -> `PD0`
-
-## Build Requirements
-
-`Arduino ATmega328P`
-`HD44780` LCD 1602 module
-`DHT11` Temperature/humidity sensor
-
-
-This project expects the AVR toolchain to exist at:
-
-```text
-C:\avr\bin\avr-g++
-C:\avr\bin\avr-objcopy
-C:\avr\bin\avr-size
+Expected toolchain path:<br>
+C:\avr\bin\avr-g++<br>
+C:\avr\bin\avr-objcopy<br>
+C:\avr\bin\avr-size<br>
 C:\avr\bin\avrdude
-```
 
-The `Makefile` is currently configured for:
-
-- MCU: `atmega328p`
-- Clock: `16000000UL`
-- Flash port: `\\.\COM3`
-- Output files: `build/avrdemo.elf` and `build/avrdemo.hex`
-
-## Build
-
-Compile the object files:
-
-```powershell
-make
-```
-
-Build the final firmware image:
-
-```powershell
+🚀 Build
+make<br>
 make build/avrdemo.hex
-```
 
+📁 Project Layout
 
-## Project Layout
+include/<br>
+  lcd.hpp<br>
+  dht11.hpp<br>
+  millis.hpp<br>
+  uart.hpp
 
-```text
-include/
-  lcd.hpp      LCD driver interface and pin definitions
-  dht11.hpp    DHT11 sensor interface
-  millis.hpp   Millisecond timer API
-  uart.hpp     UART interface
+src/<br>
+  main.cpp<br>
+  lcd.cpp<br>
+  dht11.cpp<br>
+  millis.cpp<br>
+  uart.cpp
 
-src/
-  main.cpp     Main application loop
-  lcd.cpp      HD44780 LCD driver
-  dht11.cpp    DHT11 read routine
-  millis.cpp   Timer-based millisecond counter
-  uart.cpp     Serial debug output
-```
+🧠 Notes
 
-## Runtime Notes
-
-- The LCD driver assumes a `16x2` display.
-- The program only displays the integer parts returned by the DHT11.
-- DHT11 reads are implemented with simple busy-wait logic and minimal timeout handling.
-- On failed checksum or bad sensor response, only the UART error message is produced.
-
-## License
-
-No license file is included in this repository at the moment.
+Designed for a 16x2 LCD<br>
+Only integer values from DHT11 are displayed<br>
+Uses simple busy-wait timing for DHT11<br>
+Errors are only reported via UART
