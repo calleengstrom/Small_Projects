@@ -96,6 +96,8 @@ void handle_client(SOCKET clientSocket, sockaddr_in client)
     char buff[2048];
     std::string raw_message;
     raw_message.reserve(4096);
+    int err;
+
     while (true)
     {
         std::memset(buff, 0, 2048);
@@ -103,7 +105,7 @@ void handle_client(SOCKET clientSocket, sockaddr_in client)
         std::cout << "Bytes received = " << bytesReceived << std::endl;
         if (bytesReceived == SOCKET_ERROR)
         {
-            int err = WSAGetLastError();
+            err = WSAGetLastError();
             std::cerr << "Error in reciver " << err << std::endl;
             closesocket(clientSocket);
             break;
@@ -111,14 +113,27 @@ void handle_client(SOCKET clientSocket, sockaddr_in client)
         else if (bytesReceived > 0 && bytesReceived <= 2048)
         {
             raw_message.append(buff, bytesReceived);
+            char welcome_msg[] = "Hello welcome to server";
+            send(clientSocket, welcome_msg, sizeof(welcome_msg), 0);
         }
         else if (bytesReceived == 0)
         {
             break;
         }
     }
+
     std::cout << raw_message << std::endl;
     char welcome_msg[] = "Hello welcome to server";
-    send(clientSocket, welcome_msg, sizeof(welcome_msg), 0);
+
+    if (send(clientSocket, welcome_msg, sizeof(welcome_msg), 0) == SOCKET_ERROR)
+    {
+        err = WSAGetLastError();
+        std::cerr << "Error in reciver " << err << std::endl;
+        closesocket(clientSocket);
+    }
+    else
+    {
+        std::cout << "Msg sent ! " << std::endl;
+    }
     closesocket(clientSocket);
 }

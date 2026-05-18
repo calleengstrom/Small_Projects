@@ -1,5 +1,6 @@
 #include <iostream>
 #include <ws2tcpip.h>
+#include <bits/stdc++.h>
 
 int main(void)
 {
@@ -49,7 +50,15 @@ int main(void)
     {
         std::cout << "Msg sent ! " << std::endl;
     }
-    
+
+    char buff[2048];
+    int bytesReceived = recv(sock, buff, sizeof(buff), 0);
+
+    if (bytesReceived > 0)
+    {
+        std::string msg(buff, bytesReceived);
+        std::cout << "Message received : " << msg << std::endl;
+    }
 
     closesocket(sock);
     WSACleanup();
